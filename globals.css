@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#voucher-app {
+  --brand: #1a6b4a;
+  --brand-light: #e8f5ee;
+  --brand-mid: #2d9e6b;
+  --accent: #f5a623;
+  --surface: #fff;
+  --surface2: #f5f5f5;
+  --border: #e0e0e0;
+  --text: #111;
+  --text2: #666;
+  --radius: 10px;
+  --radius-sm: 7px;
+  margin: 0 auto;
+  max-width: 480px;
+  border-radius: var(--radius);
+  background: #fff;
+  padding: .6rem .75rem 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .05);
+  color: var(--text);
+  font-size: 13px;
+}
+
+#voucher-app * { box-sizing: border-box; }
+#voucher-app button { cursor: pointer; }
+#voucher-app .nav{display:flex;gap:2px;margin-bottom:.85rem;background:var(--surface2);border-radius:var(--radius-sm);padding:3px}
+#voucher-app .nav-btn{font-size:12px;font-weight:500;flex:1;padding:6px 8px;border:none;background:transparent;color:var(--text2);border-radius:5px;display:flex;align-items:center;justify-content:center;gap:5px;transition:all .15s}
+#voucher-app .nav-btn.active{background:var(--surface);color:var(--brand);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#voucher-app .page{display:none}
+#voucher-app .page.active{display:block}
+#voucher-app .card{background:var(--surface);border:.5px solid var(--border);border-radius:var(--radius);padding:.85rem;margin-bottom:.6rem}
+#voucher-app .section-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin-bottom:7px}
+#voucher-app .form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+#voucher-app .form-group{display:flex;flex-direction:column;gap:3px}
+#voucher-app .form-group label{font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.03em}
+#voucher-app .form-group input,#voucher-app .form-group select{font-size:12.5px;padding:6px 9px;border:.5px solid var(--border);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);outline:none;transition:border-color .15s;width:100%}
+#voucher-app .form-group input:focus,#voucher-app .form-group select:focus{border-color:var(--brand-mid);box-shadow:0 0 0 2px rgba(45,158,107,.1)}
+#voucher-app .amount-display{background:linear-gradient(135deg,#1a6b4a 0%,#2d9e6b 100%);border-radius:var(--radius);padding:.75rem 1rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem;position:relative;overflow:hidden}
+#voucher-app .amount-display::after{content:'';position:absolute;right:-20px;top:-20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.06)}
+#voucher-app .amount-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:2px}
+#voucher-app .amount-value{font-family:monospace;font-size:26px;font-weight:700;color:#fff;line-height:1}
+#voucher-app .amount-currency{font-size:10px;color:rgba(255,255,255,.65);margin-top:2px}
+#voucher-app .generate-btn,#voucher-app .download-btn-full,#voucher-app .submit-btn{font-size:13px;font-weight:600;width:100%;padding:10px;background:var(--brand);color:#fff;border:none;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,transform .1s}
+#voucher-app .generate-btn:hover,#voucher-app .download-btn-full:hover,#voucher-app .submit-btn:hover{background:#155a3c}
+#voucher-app .submit-btn:disabled{background:#aaa;cursor:not-allowed;transform:none}
+#voucher-app .qr-result{display:none;flex-direction:column;align-items:center;gap:.6rem;margin-top:.6rem}
+#voucher-app .qr-result.show{display:flex}
+#voucher-app .voucher-card{background:var(--surface);border:.5px solid var(--border);border-radius:var(--radius);overflow:hidden;width:100%}
+#voucher-app .voucher-header{background:var(--brand);padding:8px 12px;display:flex;align-items:center;justify-content:space-between}
+#voucher-app .voucher-title{font-size:12px;font-weight:700;color:#fff;letter-spacing:.04em;text-transform:uppercase}
+#voucher-app .voucher-tag{font-family:monospace;font-size:10px;color:rgba(255,255,255,.65)}
+#voucher-app .voucher-body{padding:.75rem;display:flex;gap:.75rem;align-items:flex-start}
+#voucher-app .qr-display-wrap{flex-shrink:0;width:100px;height:100px;border:.5px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+#voucher-app .qr-display-wrap canvas{width:100px!important;height:100px!important;image-rendering:pixelated}
+#voucher-app .voucher-meta{flex:1;min-width:0}
+#voucher-app .meta-row{margin-bottom:6px}
+#voucher-app .meta-key{font-size:9px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text2)}
+#voucher-app .meta-val{font-size:12px;font-weight:500;color:var(--text);word-break:break-all}
+#voucher-app .mono,#voucher-app .meta-val.mono{font-family:monospace;font-size:10px}
+#voucher-app .meta-val.big{font-family:monospace;font-size:16px;font-weight:700;color:var(--brand)}
+#voucher-app .voucher-footer{border-top:.5px dashed var(--border);padding:7px 12px;display:flex;align-items:center;justify-content:space-between}
+#voucher-app .status-badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:100px;background:var(--brand-light);color:var(--brand)}
+#voucher-app .status-badge.redeemed{background:#f0fdf4;color:#16a34a}
+#voucher-app .expiry-text{font-size:10px;color:var(--text2)}
+#voucher-app .xdr-box{background:var(--surface2);border:.5px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;width:100%}
+#voucher-app .xdr-label{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin-bottom:3px}
+#voucher-app .xdr-value,#voucher-app .xdr-text{font-family:monospace;font-size:8.5px;color:var(--text2);word-break:break-all;line-height:1.5}
+#voucher-app .drop-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:1.5rem 1rem;text-align:center;transition:border-color .15s,background .15s;margin-bottom:.6rem;position:relative}
+#voucher-app .drop-zone:hover{border-color:var(--brand-mid);background:var(--brand-light)}
+#voucher-app .drop-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+#voucher-app .drop-sub{font-size:11px;color:var(--text2);margin-bottom:10px}
+#voucher-app .drop-file-input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+#voucher-app .browse-btn{font-size:11px;font-weight:600;padding:7px 16px;background:var(--brand);color:#fff;border:none;border-radius:var(--radius-sm);display:inline-flex;align-items:center;gap:5px;pointer-events:none}
+#voucher-app .or-divider{display:flex;align-items:center;gap:10px;margin:.6rem 0;color:var(--text2);font-size:11px}
+#voucher-app .or-divider::before,#voucher-app .or-divider::after{content:'';flex:1;height:.5px;background:var(--border)}
+#voucher-app .manual-input-row{display:flex;gap:6px}
+#voucher-app .manual-input-row input{font-family:monospace;font-size:11px;flex:1;padding:7px 10px;border:.5px solid var(--border);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);outline:none;min-width:0}
+#voucher-app .redeem-btn{font-size:12px;font-weight:600;padding:7px 14px;background:var(--brand);color:#fff;border:none;border-radius:var(--radius-sm);display:flex;align-items:center;gap:5px;white-space:nowrap}
+#voucher-app .processing-row{display:none;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--radius-sm);background:var(--brand-light);border:.5px solid rgba(45,158,107,.25);margin-bottom:.6rem;font-size:12px;color:var(--brand);font-weight:500}
+#voucher-app .processing-row.show{display:flex}
+#voucher-app .spinner{width:14px;height:14px;border:2px solid rgba(26,107,74,.2);border-top-color:var(--brand);border-radius:50%;animation:voucher-spin .7s linear infinite;flex-shrink:0}
+@keyframes voucher-spin{to{transform:rotate(360deg)}}
+#voucher-app .found-panel{display:none;border:.5px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:.6rem}
+#voucher-app .found-panel.show{display:block}
+#voucher-app .found-header{background:var(--brand);padding:8px 12px;display:flex;align-items:center;gap:8px}
+#voucher-app .found-header-text{font-size:12px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.04em}
+#voucher-app .found-header-sub{font-size:10px;color:rgba(255,255,255,.65);margin-left:auto}
+#voucher-app .found-body{padding:.85rem;background:var(--surface)}
+#voucher-app .found-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+#voucher-app .found-field label{font-size:9px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);display:block;margin-bottom:2px}
+#voucher-app .found-field .fval{font-size:12.5px;font-weight:500;color:var(--text);word-break:break-all}
+#voucher-app .found-field .fval.mono{font-family:monospace;font-size:9px}
+#voucher-app .found-field .fval.big{font-family:monospace;font-size:18px;font-weight:700;color:var(--brand)}
+#voucher-app .found-field.full{grid-column:1/-1}
+#voucher-app .xdr-preview{background:var(--surface2);border:.5px solid var(--border);border-radius:var(--radius-sm);padding:7px 10px;margin-bottom:10px}
+#voucher-app .submitting-row{display:none;align-items:center;gap:8px;justify-content:center;padding:10px 0;font-size:12px;color:var(--text2)}
+#voucher-app .submitting-row.show{display:flex}
+#voucher-app .confirmed-panel{display:none;text-align:center;padding:1.5rem 1rem;background:#f0fdf4;border:.5px solid #bbf7d0;border-radius:var(--radius);margin-top:.6rem}
+#voucher-app .confirmed-panel.show{display:block}
+#voucher-app .result-panel{display:none;border-radius:var(--radius);padding:.85rem;margin-top:.6rem}
+#voucher-app .result-panel.show{display:block}
+#voucher-app .result-panel.error{background:#fef2f2;border:.5px solid #fecaca}
+#voucher-app .result-title{font-size:14px;font-weight:600;margin-bottom:3px}
+#voucher-app .result-panel.error .result-title{color:#dc2626}
+#voucher-app .result-detail{font-size:11px;color:var(--text2);line-height:1.5}
+#voucher-app .history-list{display:flex;flex-direction:column;gap:6px;margin-top:.5rem}
+#voucher-app .history-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border:.5px solid var(--border);border-radius:var(--radius-sm);background:var(--surface)}
+#voucher-app .history-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0}
+#voucher-app .history-dot.redeemed{background:#16a34a}
+#voucher-app .history-info{flex:1;min-width:0}
+#voucher-app .history-id{font-family:monospace;font-size:10px;color:var(--text2)}
+#voucher-app .history-amount{font-size:12px;font-weight:600;color:var(--text)}
+#voucher-app .wallet-status-bar{display:flex;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 12px;margin-bottom:12px;gap:10px}
+#voucher-app .status-info{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:500}
+#voucher-app .status-dot{width:8px;height:8px;border-radius:50%;background:#ef4444;transition:background .3s;flex-shrink:0}
+#voucher-app .status-dot.connected{background:#22c55e}
+#voucher-app .status-dot.connecting{background:#f59e0b;animation:voucher-pulse 1s infinite}
+@keyframes voucher-pulse{0%,100%{opacity:1}50%{opacity:.4}}
+#voucher-app .connect-btn,#voucher-app .small-action-btn{font-size:11px;font-weight:600;background:var(--brand);color:#fff;border:none;padding:6px 10px;border-radius:4px;white-space:nowrap}
+#voucher-app .connect-btn:hover,#voucher-app .small-action-btn:hover{background:#155a3c}
+#voucher-app .connect-btn:disabled{background:#aaa;cursor:not-allowed}
+#voucher-app .wallet-note{font-size:10px;color:#dc2626;margin-top:4px}
+
+@media (max-width: 420px) {
+  #voucher-app .form-row,
+  #voucher-app .found-fields {
+    grid-template-columns: 1fr;
+  }
+  #voucher-app .voucher-body {
+    flex-direction: column;
+  }
+  #voucher-app .qr-display-wrap {
+    align-self: center;
+  }
+}
